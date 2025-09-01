@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h4 mb-3">Phishing URL Detector</h1>
+    <form method="POST" class="mb-3">
+      <div class="input-group">
+        <input name="url" type="text" class="form-control" placeholder="Paste a URL (https://example.com/login)" value="{{ url or '' }}" required>
+        <button class="btn btn-primary" type="submit">Analyze</button>
+      </div>
+    </form>
+
+    {% if result %}
+    <hr>
+    <h2 class="h5">Result:
+      {% if result['risk_band'] == "High" %}
+        <span class="badge bg-danger">High Risk</span>
+      {% elif result['risk_band'] == "Medium" %}
+        <span class="badge bg-warning text-dark">Medium Risk</span>
+      {% else %}
+        <span class="badge bg-success">Low Risk</span>
+      {% endif %}
+    </h2>
+    <p><strong>Risk Score:</strong> {{ result['score'] }}%</p>
+
+    {% if result['reasons'] %}
+    <h3 class="h6">Indicators:</h3>
+    <ul>
+      {% for r in result['reasons'] %}
+        <li>{{ r }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="text-success">No major issues detected.</p>
+    {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
