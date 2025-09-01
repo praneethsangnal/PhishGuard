@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Large data / model files
+*.pkl
+*.joblib
+*.h5
+*.csv
+*.sqlite
+*.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
