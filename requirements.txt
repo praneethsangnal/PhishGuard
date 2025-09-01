@@ -1,4 +1,7 @@
+flask
+gunicorn
 tldextract
 colorama
-flask
 idna
+scikit-learn
+numpy
